@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-lang-key="meta_title">LUXURY (LXR) — Символ статуса в TON</title>
+    <!-- Подключение Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Подключение Font Awesome для иконок -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Настройка шрифта Inter для современного вида -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <style>
+        /* --- ЦВЕТОВАЯ ПАЛИТРА И ДИЗАЙН (Улучшенная версия) --- */
+        :root {
+            --color-gold-primary: #FFD700;
+            --color-gold-light: #FFEEA1; 
+            --color-dark-bg: #0C0221; /* Глубокий, роскошный фиолетово-черный фон */
+            --color-card-bg: #1A0A3A; /* Чуть более светлый фиолетовый для карточек */
+            --color-ton-blue: #0098EA; /* Вторичный акцент (TON blue) */
+        }
+
+        /* Общие стили */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--color-dark-bg);
+            color: #FFFFFF;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Золотой градиент для текста */
+        .text-gradient-gold {
+            background-image: linear-gradient(90deg, var(--color-gold-light), var(--color-gold-primary), var(--color-gold-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-fill-color: transparent;
+        }
+
+        /* Эффект интенсивного свечения для золотых элементов */
+        .gold-glow {
+            filter: drop-shadow(0 0 8px rgba(255, 215, 0, 0.8)) drop-shadow(0 0 15px rgba(255, 215, 0, 0.2));
+        }
+
+        /* Герой-секция: фон с золотыми и синими линиями для эффекта TON */
+        .hero-bg-effect {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            opacity: 0.2; /* Повышенная видимость */
+            background: 
+                radial-gradient(circle at 10% 20%, var(--color-gold-primary) 1px, transparent 1%),
+                radial-gradient(circle at 90% 80%, var(--color-ton-blue) 1px, transparent 1%),
+                repeating-linear-gradient(0deg, var(--color-gold-primary) 0, transparent 2px, transparent 150px) 0 0 / 100% 300px,
+                repeating-linear-gradient(90deg, var(--color-ton-blue) 0, transparent 2px, transparent 150px) 0 0 / 300px 100%;
+            background-size: 800px 800px;
+            animation: move-bg 60s linear infinite;
+        }
+
+        @keyframes move-bg {
+            0% { background-position: 0 0; }
+            100% { background-position: 800px 800px; }
+        }
+
+        /* Стиль карточек с подсветкой и TON-акцентом */
+        .luxury-card {
+            background-color: var(--color-card-bg);
+            border: 1px solid rgba(0, 152, 234, 0.3); /* TON Blue border */
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.7);
+            position: relative;
+        }
+        .luxury-card:hover {
+            border-color: rgba(255, 215, 0, 0.7); /* Gold hover border */
+            transform: translateY(-5px) scale(1.01);
+            box-shadow: 0 10px 40px rgba(255, 215, 0, 0.2), 0 0 15px rgba(0, 152, 234, 0.3);
+        }
+        
+        /* Интенсивная Золотая кнопка */
+        .btn-gold {
+            background-color: var(--color-gold-primary);
+            color: var(--color-dark-bg);
+            font-weight: 700;
+            border-radius: 9999px;
+            padding: 1rem 2.5rem;
+            transition: all 0.3s ease-in-out;
+            box-shadow: 0 6px 25px rgba(255, 215, 0, 0.8);
+            text-transform: uppercase;
+        }
+        .btn-gold:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 10px 40px rgba(255, 215, 0, 1.2);
+            background-color: var(--color-gold-light);
+        }
+
+        /* Кнопка с градиентом границы (Gold/TON Blue) */
+        .btn-border-gold {
+            border: 1px solid transparent;
+            background: linear-gradient(var(--color-dark-bg), var(--color-dark-bg)) padding-box, 
+                        linear-gradient(45deg, var(--color-gold-primary), var(--color-ton-blue)) border-box;
+            border-radius: 9999px;
+            color: var(--color-ton-blue); /* Default text color is TON blue */
+            transition: all 0.3s ease-in-out;
+        }
+        .btn-border-gold:hover {
+            background: linear-gradient(var(--color-dark-bg), var(--color-dark-bg)) padding-box, 
+                        linear-gradient(45deg, var(--color-ton-blue), var(--color-gold-primary)) border-box;
+            color: white;
+            box-shadow: 0 0 20px rgba(0, 152, 234, 0.7);
+        }
+        
+        /* Кнопка с градиентом границы, СИЛЬНЫЙ ЗОЛОТОЙ */
+        .btn-strong-gold {
+            background: linear-gradient(90deg, #ffeb3b, #ffc107);
+            color: #1A0A3A;
+            font-weight: 800;
+            border-radius: 9999px;
+            padding: 1.2rem 3rem;
+            transition: all 0.3s ease-in-out;
+            box-shadow: 0 0 30px rgba(255, 215, 0, 1); /* Intense glow */
+            text-transform: uppercase;
+        }
+        .btn-strong-gold:hover {
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 0 50px rgba(255, 215, 0, 1.5);
+            background: linear-gradient(90deg, #ffc107, #ffeb3b);
+        }
+
+
+        /* --- СТИЛЬ КНОПОК НАВИГАЦИИ --- */
+        .nav-btn-style {
+            padding: 0.5rem 0.8rem; /* py-2 px-3 */
+            border-radius: 9999px; /* rounded-full */
+            border: 1px solid rgba(255, 215, 0, 0.2); /* Subtle gold border */
+            color: #FFFFFF;
+            transition: all 0.3s ease-in-out;
+            text-decoration: none; /* Убираем подчеркивание */
+            white-space: nowrap; /* Важно для предотвращения переноса */
+        }
+        .nav-btn-style:hover {
+            border-color: var(--color-gold-primary); /* Full gold on hover */
+            background-color: rgba(255, 215, 0, 0.1); /* Subtle background fill */
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+            color: var(--color-gold-light);
+        }
+        /* ------------------------------------------- */
+
+        /* Анимация при прокрутке */
+        .scroll-animate {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .scroll-animate.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Timeline style update for more visible line */
+        .timeline {
+            position: relative;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* The actual timeline (the vertical ruler) */
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 3px;
+            background-color: var(--color-ton-blue); /* TON Blue line */
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -1px;
+        }
+
+        /* Container around content */
+        .timeline-container {
+            padding: 10px 40px;
+            position: relative;
+            background-color: inherit;
+            width: 50%;
+        }
+
+        /* The circles on the timeline */
+        .timeline-container::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            right: -10px;
+            background-color: var(--color-gold-primary); /* Gold circle markers */
+            border: 3px solid var(--color-dark-bg);
+            top: 15px;
+            border-radius: 50%;
+            z-index: 1;
+            box-shadow: 0 0 10px var(--color-gold-primary);
+        }
+
+        /* Place the container to the left */
+        .left {
+            left: 0;
+        }
+
+        /* Place the container to the right */
+        .right {
+            left: 50%;
+        }
+
+        /* Fix the circle for containers on the right side */
+        .right::after {
+            left: -10px;
+        }
+
+        /* Add arrows to the left container (pointing right) */
+        .left::before {
+            content: " ";
+            height: 0;
+            position: absolute;
+            top: 22px;
+            width: 0;
+            z-index: 1;
+            right: 30px;
+            border: medium solid var(--color-card-bg);
+            border-width: 10px 0 10px 10px;
+            border-color: transparent transparent transparent var(--color-card-bg);
+        }
+
+        /* Add arrows to the right container (pointing left) */
+        .right::before {
+            content: " ";
+            height: 0;
+            position: absolute;
+            top: 22px;
+            width: 0;
+            z-index: 1;
+            left: 30px;
+            border: medium solid var(--color-card-bg);
+            border-width: 10px 10px 10px 0;
+            border-color: transparent var(--color-card-bg) transparent transparent;
+        }
+
+        /* Timeline Content Card */
+        .timeline-content {
+            padding: 20px 30px;
+            border-radius: 6px;
+            position: relative;
+        }
+
+        /* Media queries for responsiveness (Timeline) */
+        @media screen and (max-width: 767px) {
+            .timeline::after {
+                left: 31px;
+            }
+            .timeline-container {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+            .timeline-container::before {
+                left: 60px;
+                border: medium solid white;
+                border-width: 10px 10px 10px 0;
+                border-color: transparent var(--color-card-bg) transparent transparent;
+            }
+            .left::after, .right::after {
+                left: 20px;
+            }
+            .right {
+                left: 0%;
+            }
+        }
+
+        /* FAQ Styling */
+        .faq-item input[type="checkbox"] {
+            display: none;
+        }
+        .faq-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-in-out, padding 0.4s ease-in-out;
+        }
+        .faq-item input[type="checkbox"]:checked ~ .faq-content {
+            max-height: 500px; /* Adjust based on expected content size */
+            padding-top: 1rem;
+            padding-bottom: 1.5rem;
+        }
+        .faq-item input[type="checkbox"]:checked ~ .faq-header i {
+            transform: rotate(180deg);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- NAVIGATION BAR (STICKY & MULTILINGUAL) -->
+    <nav class="sticky top-0 z-50 py-4 px-8 backdrop-blur-md bg-dark-bg/80 border-b border-yellow-600/20">
+        <div class="container mx-auto flex justify-between items-center">
+            
+            <!-- LXR Logo with Crown Icon -->
+            <a href="#home" class="flex items-center space-x-2 text-2xl font-extrabold text-gradient-gold gold-glow tracking-widest">
+                <i class="fas fa-crown text-xl"></i>
+                <span>LXR</span>
+            </a>
+            
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex space-x-3 text-sm font-medium">
+                <a href="#about" class="nav-btn-style" data-lang-key="nav_about">О Проекте</a>
+                <a href="#tokenomics" class="nav-btn-style" data-lang-key="nav_tokenomics">Токеномика</a>
+                <a href="#roadmap" class="nav-btn-style" data-lang-key="nav_roadmap">Дорожная Карта</a>
+                <!-- Обновленная кнопка AIRDROP -->
+                <a href="#airdrop" class="nav-btn-style" data-lang-key="nav_airdrop">AIRDROP</a>
+                <a href="#faq" class="nav-btn-style" data-lang-key="nav_faq">FAQ</a>
+            </div>
+
+            <!-- Language Switcher -->
+            <div class="flex items-center flex-shrink-0">
+                <button id="lang-toggle" class="text-gray-400 hover:text-white transition duration-200 text-sm font-bold p-2 rounded-lg bg-gray-900/50" onclick="toggleLanguage()">
+                    <span id="current-lang">EN</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION (ГЛАВНЫЙ ЭКРАН) -->
+    <header id="home" class="relative min-h-screen flex items-center justify-center text-center p-4 overflow-hidden">
+        
+        <div class="hero-bg-effect"></div>
+
+        <div class="relative z-10 max-w-5xl mx-auto scroll-animate">
+            <h1 class="hero-title text-5xl md:text-7xl lg:text-8xl font-extrabold mb-4 leading-tight text-gradient-gold gold-glow">
+                <span data-lang-key="hero_title_main">LUXURY — символ статуса в TON</span>
+            </h1>
+            <p class="hero-subtitle text-lg md:text-xl font-medium mb-12 text-gray-300 max-w-4xl mx-auto">
+                <span data-lang-key="hero_subtitle_main">Премиальный токен нового поколения. Честный. Прозрачный. Community-Driven.</span>
+            </p>
+
+            <div class="flex flex-col md:flex-row space-y-4 md:space-y-0 md:space-x-6 justify-center">
+                <!-- Placeholder Link to STON.fi -->
+                <a href="https://ston.fi/swap?chartVisible=false&ft=TON&tt=EQDKqJIkclL2H-Fj1fCPsTTq-BXJiLQPbhX4ke5w4VUCPoVp" target="_blank" class="btn-gold shadow-yellow-600/50">
+                    <span data-lang-key="btn_buy_lxr">Купить LXR</span>
+                </a>
+                <!-- Placeholder Link to DexScreener -->
+                <a href="https://dexscreener.com/ton/EQDKqJIkclL2H-Fj1fCPsTTq-BXJiLQPbhX4ke5w4VUCPoVp" target="_blank" class="btn-border-gold font-bold py-4 px-8">
+                    <span data-lang-key="btn_view_chart">График (View Chart)</span>
+                </a>
+                <button onclick="copyContract()" class="btn-border-gold font-bold py-4 px-8">
+                    <span data-lang-key="btn_copy_contract">Контракт (CA)</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ABOUT TOKEN & SECURITY -->
+    <section id="about" class="py-20 md:py-32 container mx-auto px-4">
+        <h2 class="text-4xl md:text-5xl font-extrabold text-center mb-16 text-gradient-gold tracking-wider scroll-animate">
+            <span data-lang-key="about_title">Превосходство в сети TON</span>
+        </h2>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+            <!-- Token Info Card -->
+            <div class="luxury-card p-10 rounded-xl scroll-animate">
+                <h3 class="text-3xl font-bold mb-4 text-yellow-500" data-lang-key="about_info_title">О токене LUXURY</h3>
+                <p class="text-gray-400 mb-6" data-lang-key="about_info_desc">
+                    LXR создан как премиальный актив для держателей TON, сочетая максимальную прозрачность и ориентацию на сообщество. Вся ликвидность надежно заблокирована, обеспечивая честный старт.
+                </p>
+                
+                <div class="space-y-3">
+                    <div class="flex justify-between border-b border-gray-700 pb-2">
+                        <span class="text-gray-300" data-lang-key="about_ticker">Тикер:</span>
+                        <span class="font-mono text-yellow-400 font-semibold">LXR</span>
+                    </div>
+                    <div class="flex justify-between border-b border-gray-700 pb-2">
+                        <span class="text-gray-300" data-lang-key="about_network">Сеть:</span>
+                        <span class="font-mono text-yellow-400 font-semibold">TON</span>
+                    </div>
+                    <div class="flex justify-between border-b border-gray-700 pb-2">
+                        <span class="text-gray-300" data-lang-key="about_supply">Total Supply:</span>
+                        <span class="font-mono text-yellow-400 font-semibold">98,946,301.522 LXR</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-gray-300" data-lang-key="about_liquidity">Ликвидность:</span>
+                        <span class="font-mono text-yellow-400 font-semibold" data-lang-key="about_locked">Полностью заблокирована</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Security & Features Card -->
+            <div class="luxury-card p-10 rounded-xl scroll-animate">
+                <h3 class="text-3xl font-bold mb-4 text-yellow-500" data-lang-key="security_title">Абсолютная Безопасность</h3>
+                <p class="text-gray-400 mb-6" data-lang-key="security_desc">
+                    Мы обеспечиваем максимальную безопасность и доверие, исключая любые возможности манипуляций со стороны команды.
+                </p>
+                
+                <!-- АДРЕС КОНТРАКТА (ВЫДЕЛЕННЫЙ БЛОК) -->
+                <div class="mb-8 p-4 bg-gray-900/50 rounded-lg border border-yellow-500/30">
+                    <p class="text-sm text-yellow-500 mb-1" data-lang-key="about_contract_info">
+                        Адрес контракта:
+                    </p>
+                    <div class="flex items-center justify-between space-x-2">
+                        <span class="font-mono text-sm sm:text-base text-white truncate" id="security-ca-display">
+                            EQDKqJIkclL2H-Fj1fCPsTTq-BXJiLQPbhX4ke5w4VUCPoVp
+                        </span>
+                        <button onclick="copyContract()" class="text-ton-blue hover:text-yellow-500 transition duration-200 flex-shrink-0 p-1 rounded-full hover:bg-white/10" title="Копировать">
+                            <i class="fas fa-copy text-lg"></i>
+                        </button>
+                    </div>
+                </div>
+                <!-- КОНЕЦ ВЫДЕЛЕННОГО БЛОКА -->
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="flex items-center space-x-3 text-white">
+                        <i class="fas fa-lock text-xl text-yellow-500 gold-glow"></i>
+                        <span class="font-semibold" data-lang-key="security_locked">Liquidity Locked</span>
+                    </div>
+                    <div class="flex items-center space-x-3 text-white">
+                        <i class="fas fa-check-circle text-xl text-yellow-500 gold-glow"></i>
+                        <span class="font-semibold" data-lang-key="security_verified">Contract Verified</span>
+                    </div>
+                    <div class="flex items-center space-x-3 text-white">
+                        <i class="fas fa-ban text-xl text-yellow-500 gold-glow"></i>
+                        <span class="font-semibold" data-lang-key="security_no_mint">No Mint Function</span>
+                    </div>
+                    <div class="flex items-center space-x-3 text-white">
+                        <i class="fas fa-users-cog text-xl text-yellow-500 gold-glow"></i>
+                        <span class="font-semibold" data-lang-key="security_community">Community-Owned</span>
+                    </div>
+                    <div class="flex items-center space-x-3 text-white">
+                        <i class="fas fa-gavel text-xl text-yellow-500 gold-glow"></i>
+                        <span class="font-semibold" data-lang-key="security_no_pause">No Pause</span>
+                    </div>
+                    <div class="flex items-center space-x-3 text-white">
+                        <i class="fas fa-dollar-sign text-xl text-yellow-500 gold-glow"></i>
+                        <span class="font-semibold" data-lang-key="security_no_tax">0% Buy/Sell Tax</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TOKENOMICS (ТОКЕНОМИКА) -->
+    <section id="tokenomics" class="py-20 md:py-32 container mx-auto px-4">
+        <h2 class="text-4xl md:text-5xl font-extrabold text-center mb-16 text-gradient-gold tracking-wider scroll-animate">
+            <span data-lang-key="tokenomics_title">Распределение Токенов</span>
+        </h2>
+
+        <div class="flex flex-col lg:flex-row items-center justify-between gap-16">
+            
+            <!-- Правая часть: Круговая диаграмма (SVG) -->
+            <div class="w-full lg:w-1/2 flex justify-center relative scroll-animate">
+                <svg viewBox="0 0 100 100" class="w-80 h-80">
+                    <!-- Фон -->
+                    <circle cx="50" cy="50" r="48" fill="var(--color-card-bg)" stroke="#1f1f25" stroke-width="2"/>
+                    
+                    <!-- 90% Ликвидность (Золото) -->
+                    <circle cx="50" cy="50" r="45" fill="none" stroke="var(--color-gold-primary)" stroke-width="10" 
+                        stroke-dasharray="282.74 314.16" stroke-dashoffset="28.27"
+                        style="filter: drop-shadow(0 0 8px rgba(255, 215, 0, 0.7));"/>
+                    
+                    <!-- 10% Community (Синий TON) -->
+                    <circle cx="50" cy="50" r="45" fill="none" stroke="var(--color-ton-blue)" stroke-width="10" 
+                        stroke-dasharray="31.41 314.16" stroke-dashoffset="-28.27" 
+                        style="filter: drop-shadow(0 0 8px rgba(0, 152, 234, 0.7));"/>
+
+                    <!-- Текст в центре -->
+                    <text x="50" y="45" text-anchor="middle" class="text-lg font-bold" fill="var(--color-gold-primary)">
+                        LXR
+                    </text>
+                    <text x="50" y="60" text-anchor="middle" class="text-xs font-bold" fill="var(--color-ton-blue)" data-lang-key="tokenomics_supply_center">
+                        98.9M Total
+                    </text>
+                </svg>
+            </div>
+
+            <!-- Левая часть: Статистика -->
+            <div class="w-full lg:w-1/2 space-y-6 scroll-animate">
+                <div class="p-4 luxury-card rounded-lg flex justify-between items-center">
+                    <span class="text-xl font-medium text-gray-300" data-lang-key="tokenomics_liquidity">Liquidity</span>
+                    <span class="text-2xl font-bold text-yellow-500">90%</span>
+                </div>
+                <div class="p-4 luxury-card rounded-lg flex justify-between items-center">
+                    <span class="text-xl font-medium text-gray-300" data-lang-key="tokenomics_community">Community</span>
+                    <span class="text-2xl font-bold text-yellow-500">10%</span>
+                </div>
+                <div class="p-4 luxury-card rounded-lg flex justify-between items-center">
+                    <span class="text-xl font-medium text-gray-300" data-lang-key="tokenomics_team">Team</span>
+                    <span class="text-2xl font-bold text-gray-400">0%</span>
+                </div>
+                <div class="p-4 luxury-card rounded-lg flex justify-between items-center">
+                    <span class="text-xl font-medium text-gray-300" data-lang-key="tokenomics_marketing">Marketing</span>
+                    <span class="text-2xl font-bold text-gray-400">0%</span>
+                </div>
+
+                <p class="text-sm text-gray-500 pt-4" data-lang-key="tokenomics_note">
+                    Вся ликвидность добавлена в пул и не подлежит изъятию. LXR — это честный запуск.
+                </p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- ROADMAP (ДОРОЖНАЯ КАРТА) -->
+    <section id="roadmap" class="py-20 md:py-32 container mx-auto px-4">
+        <h2 class="text-4xl md:text-5xl font-extrabold text-center mb-20 text-gradient-gold tracking-wider scroll-animate">
+            <span data-lang-key="roadmap_title">Дорожная Карта LUXURY</span>
+        </h2>
+
+        <!-- Roadmap Timeline Structure -->
+        <div class="timeline">
+            <!-- Q1 2025 -->
+            <div class="timeline-container left scroll-animate">
+                <div class="timeline-content luxury-card">
+                    <h3 class="text-2xl font-bold text-yellow-500 mb-2">Q1 2025</h3>
+                    <ul class="list-disc list-inside text-gray-300 space-y-1">
+                        <li data-lang-key="q1_item1">Запуск токена и развертывание контракта</li>
+                        <li data-lang-key="q1_item2">Публикация премиального сайта</li>
+                        <li data-lang-key="q1_item3">Привлечение первых холдеров</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Q2 2025 -->
+            <div class="timeline-container right scroll-animate">
+                <div class="timeline-content luxury-card">
+                    <h3 class="text-2xl font-bold text-yellow-500 mb-2">Q2 2025</h3>
+                    <ul class="list-disc list-inside text-gray-300 space-y-1">
+                        <li data-lang-key="q2_item1">Масштабное продвижение в Telegram и X</li>
+                        <li data-lang-key="q2_item2">Листинг на STON.fi (DEX)</li>
+                        <li data-lang-key="q2_item3">Запуск графика на DexScreener</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Q3 2025 -->
+            <div class="timeline-container left scroll-animate">
+                <div class="timeline-content luxury-card">
+                    <h3 class="text-2xl font-bold text-yellow-500 mb-2">Q3 2025</h3>
+                    <ul class="list-disc list-inside text-gray-300 space-y-1">
+                        <li data-lang-key="q3_item1">Коммьюнити-события и конкурсы</li>
+                        <li data-lang-key="q3_item2">Расширение функционала</li>
+                        <li data-lang-key="q3_item3">Проведение аирдропа</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Q4 2026 -->
+            <div class="timeline-container right scroll-animate">
+                <div class="timeline-content luxury-card">
+                    <h3 class="text-2xl font-bold text-yellow-500 mb-2">Q4 2026</h3>
+                    <ul class="list-disc list-inside text-gray-300 space-y-1">
+                        <li data-lang-key="q4_item1">Партнёрства в TON-экосистеме</li>
+                        <li data-lang-key="q4_item2">Полноценная экосистема LUXURY</li>
+                        <li data-lang-key="q4_item3">Мероприятия и коллаборации</li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- AIRDROP SECTION (НОВЫЙ РАЗДЕЛ) -->
+    <section id="airdrop" class="py-20 md:py-32 container mx-auto px-4">
+        <div class="max-w-4xl mx-auto luxury-card p-8 sm:p-12 rounded-2xl text-center scroll-animate border-4 border-yellow-500/50">
+            <h2 class="text-4xl md:text-5xl font-extrabold mb-4 text-gradient-gold tracking-wider gold-glow" data-lang-key="airdrop_title">
+                Эксклюзивный AIRDROP
+            </h2>
+            <p class="text-xl font-semibold mb-6 text-ton-blue" data-lang-key="airdrop_date">
+                <i class="fas fa-calendar-alt mr-2"></i> Дата распределения: 24 Декабря
+            </p>
+            <p class="text-gray-300 text-lg mb-10 max-w-2xl mx-auto" data-lang-key="airdrop_desc">
+                AIRDROP будет выдан всем текущим холдерам токена LUXURY (LXR). Получите свой статус и присоединяйтесь к закрытому комьюнити!
+            </p>
+
+            <a href="https://t.me/+40pwwaWqNJ9mYTgy" target="_blank" class="btn-strong-gold inline-flex items-center space-x-3">
+                <i class="fab fa-telegram-plane text-2xl"></i>
+                <span data-lang-key="btn_airdrop_chat">Перейти в Закрытый Чат с Airdrop</span>
+            </a>
+            
+        </div>
+    </section>
+
+    <!-- FAQ (ЧАСТО ЗАДАВАЕМЫЕ ВОПРОСЫ) -->
+    <section id="faq" class="py-20 md:py-32 container mx-auto px-4">
+        <h2 class="text-4xl md:text-5xl font-extrabold text-center mb-16 text-gradient-gold tracking-wider scroll-animate">
+            <span data-lang-key="faq_title">Часто Задаваемые Вопросы (FAQ)</span>
+        </h2>
+
+        <div class="max-w-3xl mx-auto space-y-4">
+            <!-- Вопрос 1 -->
+            <div class="faq-item luxury-card rounded-xl p-0 scroll-animate">
+                <input type="checkbox" id="faq1">
+                <label for="faq1" class="faq-header flex justify-between items-center p-6 text-xl font-semibold text-yellow-400">
+                    <span data-lang-key="faq1_q">Как купить LXR?</span>
+                    <i class="fas fa-chevron-down text-sm transition-transform duration-300"></i>
+                </label>
+                <div class="faq-content text-gray-400 p-6 pt-0">
+                    <p data-lang-key="faq1_a">LXR можно купить на децентрализованных биржах (DEX) в сети TON, таких как STON.fi. Вам понадобится кошелек, поддерживающий TON (Tonkeeper, TON Wallet) и токены TON для обмена.</p>
+                </div>
+            </div>
+            <!-- Вопрос 2 -->
+            <div class="faq-item luxury-card rounded-xl p-0 scroll-animate">
+                <input type="checkbox" id="faq2">
+                <label for="faq2" class="faq-header flex justify-between items-center p-6 text-xl font-semibold text-yellow-400">
+                    <span data-lang-key="faq2_q">Где хранить токен?</span>
+                    <i class="fas fa-chevron-down text-sm transition-transform duration-300"></i>
+                </label>
+                <div class="faq-content text-gray-400 p-6 pt-0">
+                    <p data-lang-key="faq2_a">Для хранения LXR подходят все кошельки, совместимые с сетью TON: Tonkeeper, TON Wallet, MyTonWallet и другие. Всегда храните свою приватную фразу в безопасности!</p>
+                </div>
+            </div>
+            <!-- Вопрос 3 -->
+            <div class="faq-item luxury-card rounded-xl p-0 scroll-animate">
+                <input type="checkbox" id="faq3">
+                <label for="faq3" class="faq-header flex justify-between items-center p-6 text-xl font-semibold text-yellow-400">
+                    <span data-lang-key="faq3_q">Почему сеть TON?</span>
+                    <i class="fas fa-chevron-down text-sm transition-transform duration-300"></i>
+                </label>
+                <div class="faq-content text-gray-400 p-6 pt-0">
+                    <p data-lang-key="faq3_a">TON обеспечивает мгновенные и недорогие транзакции, а его глубокая интеграция с Telegram позволяет нам охватить глобальную аудиторию и строить удобные утилиты.</p>
+                </div>
+            </div>
+            <!-- Вопрос 4 -->
+            <div class="faq-item luxury-card rounded-xl p-0 scroll-animate">
+                <input type="checkbox" id="faq4">
+                <label for="faq4" class="faq-header flex justify-between items-center p-6 text-xl font-semibold text-yellow-400">
+                    <span data-lang-key="faq4_q">Безопасен ли проект?</span>
+                    <i class="fas fa-chevron-down text-sm transition-transform duration-300"></i>
+                </label>
+                <div class="faq-content text-gray-400 p-6 pt-0">
+                    <p data-lang-key="faq4_a">Да. Ликвидность заблокирована, контракт верифицирован, и в нем отсутствуют опасные функции (mint, pause, blacklist). Это гарантирует, что проект не может быть "выдернут" командой.</p>
+                </div>
+            </div>
+            <!-- Вопрос 5 -->
+            <div class="faq-item luxury-card rounded-xl p-0 scroll-animate">
+                <input type="checkbox" id="faq5">
+                <label for="faq5" class="faq-header flex justify-between items-center p-6 text-xl font-semibold text-yellow-400">
+                    <span data-lang-key="faq5_q">Есть ли налоги (Tax)?</span>
+                    <i class="fas fa-chevron-down text-sm transition-transform duration-300"></i>
+                </label>
+                <div class="faq-content text-gray-400 p-6 pt-0">
+                    <p data-lang-key="faq5_a">Нет. Комиссии (налоги) на покупку и продажу LXR составляют 0%. Вы платите только стандартную комиссию сети TON за газ при совершении транзакции.</p>
+                </div>
+            </div>
+            <!-- Вопрос 6 -->
+            <div class="faq-item luxury-card rounded-xl p-0 scroll-animate">
+                <input type="checkbox" id="faq6">
+                <label for="faq6" class="faq-header flex justify-between items-center p-6 text-xl font-semibold text-yellow-400">
+                    <span data-lang-key="faq6_q">Какова роль анонимной команды?</span>
+                    <i class="fas fa-chevron-down text-sm transition-transform duration-300"></i>
+                </label>
+                <div class="faq-content text-gray-400 p-6 pt-0">
+                    <p data-lang-key="faq6_a">Команда инициировала проект и разработала контракт. Однако LXR — это Community-Driven проект, где ключевые решения и развитие определяются сообществом.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- SOCIAL LINKS AND FOOTER -->
+    <footer class="bg-black py-16 border-t border-yellow-600/20 mt-20">
+        <div class="container mx-auto px-4 text-center">
+            <h3 class="text-3xl font-extrabold text-gradient-gold mb-8 gold-glow" data-lang-key="footer_cta">Присоединяйтесь к LUXURY</h3>
+            
+            <div class="flex justify-center space-x-8 mt-4 text-4xl">
+                <!-- Link: Telegram -->
+                <a href="https://t.me/LUXURYLXR1" target="_blank" class="text-gray-400 hover:text-yellow-500 gold-glow transition duration-300" title="Telegram">
+                    <i class="fab fa-telegram-plane"></i>
+                </a>
+                <!-- Link: X / Twitter -->
+                <a href="https://x.com/RUZSHH" target="_blank" class="text-gray-400 hover:text-yellow-500 gold-glow transition duration-300" title="X / Twitter">
+                    <i class="fab fa-twitter"></i>
+                </a>
+                <!-- Link: Instagram -->
+                <a href="https://www.instagram.com/lxr_luxury_/" target="_blank" class="text-gray-400 hover:text-yellow-500 gold-glow transition duration-300" title="Instagram">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <!-- Link: TikTok -->
+                <a href="https://www.tiktok.com/@maxim33200?_r=1&_t=ZS-91lFsPCnGNc" target="_blank" class="text-gray-400 hover:text-yellow-500 gold-glow transition duration-300" title="TikTok">
+                    <i class="fab fa-tiktok"></i>
+                </a>
+            </div>
+
+            <p class="text-gray-500 text-sm mt-12">&copy; 2025 LUXURY (LXR). <span data-lang-key="footer_rights">Все права защищены.</span> TON Network.</p>
+        </div>
+    </footer>
+
+    <script>
+        const CONTRACT_ADDRESS = "EQDKqJIkclL2H-Fj1fCPsTTq-BXJiLQPbhX4ke5w4VUCPoVp";
+        let currentLang = 'ru'; // Начальный язык
+
+        // --- 1. Multilingual Support Data (Обновлено) ---
+        const translations = {
+            'ru': {
+                meta_title: "LUXURY (LXR) — Символ статуса в TON",
+                nav_about: "О Проекте",
+                nav_tokenomics: "Токеномика",
+                nav_roadmap: "Дорожная Карта",
+                nav_airdrop: "AIRDROP", // NEW
+                nav_faq: "FAQ",
+                nav_buy_btn: "Купить LXR", 
+                hero_title_main: "LUXURY — символ статуса в TON",
+                hero_subtitle_main: "Премиальный токен нового поколения. Честный. Прозрачный. Community-Driven.",
+                btn_buy_lxr: "Купить LXR",
+                btn_view_chart: "График (View Chart)",
+                btn_copy_contract: "Контракт (CA)",
+                about_title: "Превосходство в сети TON",
+                about_info_title: "О токене LUXURY",
+                about_info_desc: "LXR создан как премиальный актив для держателей TON, сочетая максимальную прозрачность и ориентацию на сообщество. Вся ликвидность надежно заблокирована, обеспечивая честный старт.",
+                about_ticker: "Тикер:",
+                about_network: "Сеть:",
+                about_supply: "Total Supply:",
+                about_liquidity: "Ликвидность:",
+                about_locked: "Полностью заблокирована",
+                security_title: "Абсолютная Безопасность",
+                security_desc: "Мы обеспечиваем максимальную безопасность и доверие, исключая любые возможности манипуляций со стороны команды.",
+                security_locked: "Liquidity Locked",
+                security_verified: "Contract Verified",
+                security_no_mint: "No Mint Function",
+                security_community: "Community-Owned",
+                security_no_pause: "No Pause",
+                security_no_tax: "0% Buy/Sell Tax",
+                about_contract_info: "Адрес контракта:", 
+                tokenomics_title: "Распределение Токенов",
+                tokenomics_liquidity: "Liquidity",
+                tokenomics_community: "Community",
+                tokenomics_team: "Team",
+                tokenomics_marketing: "Marketing",
+                tokenomics_supply_center: "98.9M Всего",
+                tokenomics_note: "Вся ликвидность добавлена в пул и не подлежит изъятию. LXR — это честный запуск.",
+                airdrop_title: "Эксклюзивный AIRDROP", // NEW
+                airdrop_date: "Дата распределения: 24 Декабря", // NEW
+                airdrop_desc: "AIRDROP будет выдан всем текущим холдерам токена LUXURY (LXR). Получите свой статус и присоединяйтесь к закрытому комьюнити!", // NEW
+                btn_airdrop_chat: "Перейти в Закрытый Чат с Airdrop", // NEW
+                roadmap_title: "Дорожная Карта LUXURY",
+                q1_item1: "Запуск токена и развертывание контракта",
+                q1_item2: "Публикация премиального сайта",
+                q1_item3: "Привлечение первых холдеров",
+                q2_item1: "Масштабное продвижение в Telegram и X",
+                q2_item2: "Листинг на STON.fi (DEX)",
+                q2_item3: "Запуск графика на DexScreener",
+                q3_item1: "Коммьюнити-события и конкурсы",
+                q3_item2: "Расширение функционала",
+                q3_item3: "Проведение аирдропа",
+                q4_item1: "Партнёрства в TON-экосистеме",
+                q4_item2: "Полноценная экосистема LUXURY",
+                q4_item3: "Мероприятия и коллаборации",
+                faq_title: "Часто Задаваемые Вопросы (FAQ)",
+                faq1_q: "Как купить LXR?",
+                faq1_a: "LXR можно купить на децентрализованных биржах (DEX) в сети TON, таких как STON.fi. Вам понадобится кошелек, поддерживающий TON (Tonkeeper, TON Wallet) и токены TON для обмена.",
+                faq2_q: "Где хранить токен?",
+                faq2_a: "Для хранения LXR подходят все кошельки, совместимые с сетью TON: Tonkeeper, TON Wallet, MyTonWallet и другие. Всегда храните свою приватную фразу в безопасности!",
+                faq3_q: "Почему сеть TON?",
+                faq3_a: "TON обеспечивает мгновенные и недорогие транзакции, а его глубокая интеграция с Telegram позволяет нам охватить глобальную аудиторию и строить удобные утилиты.",
+                faq4_q: "Безопасен ли проект?",
+                faq4_a: "Да. Ликвидность заблокирована, контракт верифицирован, и в нем отсутствуют опасные функции (mint, pause, blacklist). Это гарантирует, что проект не может быть \"выдернут\" командой.",
+                faq5_q: "Есть ли налоги (Tax)?",
+                faq5_a: "Нет. Комиссии (налоги) на покупку и продажу LXR составляют 0%. Вы платите только стандартную комиссию сети TON за газ при совершении транзакции.",
+                faq6_q: "Какова роль анонимной команды?",
+                faq6_a: "Команда инициировала проект и разработала контракт. Однако LXR — это Community-Driven проект, где ключевые решения и развитие определяются сообществом.",
+                footer_cta: "Присоединяйтесь к LUXURY",
+                footer_rights: "Все права защищены.",
+                
+            },
+            'en': {
+                meta_title: "LUXURY (LXR) — The Status Symbol on TON",
+                nav_about: "About",
+                nav_tokenomics: "Tokenomics",
+                nav_roadmap: "Roadmap",
+                nav_airdrop: "AIRDROP", // NEW
+                nav_faq: "FAQ",
+                nav_buy_btn: "Buy LXR",
+                hero_title_main: "LUXURY — The Status Symbol on TON",
+                hero_subtitle_main: "The premium next-gen token. Fair. Transparent. Community-Driven.",
+                btn_buy_lxr: "Buy LXR",
+                btn_view_chart: "View Chart",
+                btn_copy_contract: "Contract (CA)",
+                about_title: "Excellence on the TON Network",
+                about_info_title: "About the LUXURY Token",
+                about_info_desc: "LXR is designed as a premium asset for TON holders, combining maximum transparency and community focus. All liquidity is securely locked, ensuring a fair launch.",
+                about_ticker: "Ticker:",
+                about_network: "Network:",
+                about_supply: "Total Supply:",
+                about_liquidity: "Liquidity:",
+                about_locked: "Fully Locked",
+                security_title: "Absolute Security",
+                security_desc: "We ensure maximum security and trust by eliminating any possibility of team manipulation.",
+                security_locked: "Liquidity Locked",
+                security_verified: "Contract Verified",
+                security_no_mint: "No Mint Function",
+                security_community: "Community-Owned",
+                security_no_pause: "No Pause",
+                security_no_tax: "0% Buy/Sell Tax",
+                about_contract_info: "Contract Address:", 
+                tokenomics_title: "Token Distribution",
+                tokenomics_liquidity: "Liquidity",
+                tokenomics_community: "Community",
+                tokenomics_team: "Team",
+                tokenomics_marketing: "Marketing",
+                tokenomics_supply_center: "98.9M Total",
+                tokenomics_note: "All liquidity is added to the pool and cannot be withdrawn. LXR is a fair launch.",
+                airdrop_title: "Exclusive AIRDROP Event", // NEW
+                airdrop_date: "Distribution Date: December 24th", // NEW
+                airdrop_desc: "The AIRDROP will be distributed to all current holders of the LUXURY (LXR) token. Claim your status and join the closed airdrop community!", // NEW
+                btn_airdrop_chat: "Go to Closed Airdrop Chat", // NEW
+                roadmap_title: "LUXURY Roadmap",
+                q1_item1: "Token launch and contract deployment",
+                q1_item2: "Premium website publication",
+                q1_item3: "Acquisition of initial holders",
+                q2_item1: "Massive promotion on Telegram and X",
+                q2_item2: "Listing on STON.fi (DEX)",
+                q2_item3: "Chart launch on DexScreener",
+                q3_item1: "Community events and contests",
+                q3_item2: "Utility expansion",
+                q3_item3: "Airdrop execution",
+                q4_item1: "Partnerships within the TON ecosystem",
+                q4_item2: "Full LUXURY ecosystem build-out",
+                q4_item3: "Events and collaborations",
+                faq_title: "Frequently Asked Questions (FAQ)",
+                faq1_q: "How to buy LXR?",
+                faq1_a: "LXR can be bought on decentralized exchanges (DEX) on the TON network, such as STON.fi. You will need a TON-compatible wallet (Tonkeeper, TON Wallet) and some TON tokens for exchange.",
+                faq2_q: "Where to store the token?",
+                faq2_a: "All TON-compatible wallets are suitable for storing LXR: Tonkeeper, TON Wallet, MyTonWallet, and others. Always keep your seed phrase secure!",
+                faq3_q: "Why the TON network?",
+                faq3_a: "TON provides instant and low-cost transactions, and its deep integration with Telegram allows us to reach a global audience and build convenient utilities.",
+                faq4_q: "Is the project safe?",
+                faq4_a: "Yes. Liquidity is locked, the contract is verified, and it lacks dangerous functions (mint, pause, blacklist). This guarantees the project cannot be 'rug-pulled' by the team.",
+                faq5_q: "Are there any Taxes?",
+                faq5_a: "No. The taxes on buying and selling LXR are 0%. You only pay the standard TON network gas fee when executing a transaction.",
+                faq6_q: "What is the role of the anonymous team?",
+                faq6_a: "The team initiated the project and developed the contract. However, LXR is a Community-Driven project, where key decisions and development are determined by the community.",
+                footer_cta: "Join the LUXURY",
+                footer_rights: "All rights reserved.",
+            }
+        };
+
+        // --- 2. Language Toggler Function ---
+        function toggleLanguage() {
+            currentLang = currentLang === 'ru' ? 'en' : 'ru';
+            setLanguage(currentLang);
+        }
+
+        function setLanguage(lang) {
+            document.querySelectorAll('[data-lang-key]').forEach(element => {
+                const key = element.getAttribute('data-lang-key');
+                if (translations[lang] && translations[lang][key]) {
+                    element.textContent = translations[lang][key];
+                }
+            });
+            // Update document title separately
+            document.title = translations[lang].meta_title;
+
+            // Update language toggle button text
+            const toggleText = lang === 'ru' ? 'EN' : 'RU';
+            document.getElementById('current-lang').textContent = toggleText;
+        }
+
+        // --- 3. Utility Functions ---
+        function copyContract() {
+            // Use fallback mechanism for clipboard functionality
+            const textArea = document.createElement("textarea");
+            textArea.value = CONTRACT_ADDRESS;
+            document.body.appendChild(textArea);
+            textArea.focus();
+            textArea.select();
+            try {
+                document.execCommand('copy');
+                showNotification(currentLang === 'ru' ? "Адрес скопирован!" : "Address Copied!", CONTRACT_ADDRESS);
+            } catch (err) {
+                console.error('Failed to copy text: ', err);
+                // Fallback UI message if copy failed
+                showNotification(currentLang === 'ru' ? "Ошибка копирования!" : "Copy Failed!", currentLang === 'ru' ? "Попробуйте скопировать вручную" : "Please copy manually");
+            }
+            document.body.removeChild(textArea);
+        }
+
+        function showNotification(title, message) {
+            const notification = document.createElement('div');
+            notification.className = 'fixed top-4 right-4 bg-yellow-600 text-gray-900 p-4 rounded-lg shadow-xl z-[2000] opacity-0 transition-opacity duration-500 max-w-xs';
+            notification.innerHTML = `
+                <p class="font-bold">${title}</p>
+                <p class="text-xs font-mono break-all">${message}</p>
+            `;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => { notification.style.opacity = '1'; }, 10);
+            setTimeout(() => {
+                notification.style.opacity = '0';
+                notification.addEventListener('transitionend', () => notification.remove());
+            }, 3000);
+        }
+
+        // Observer for scroll animations
+        function setupIntersectionObserver() {
+            const faders = document.querySelectorAll('.scroll-animate');
+            // Анимация срабатывает, когда элемент появляется в нижней части экрана
+            const appearOptions = { threshold: 0, rootMargin: "0px 0px -100px 0px" };
+            
+            const appearOnScroll = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, appearOptions);
+
+            faders.forEach(fader => {
+                appearOnScroll.observe(fader);
+            });
+        }
+        
+        // --- 4. Initialization ---
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Установка начального языка (русский)
+            setLanguage(currentLang);
+
+            // 2. Настройка анимаций
+            setupIntersectionObserver();
+        });
+    </script>
+</body>
+</html>
